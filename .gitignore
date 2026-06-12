@@ -1,0 +1,5 @@
+# Ignore local config with real API keys
+config.toml
+
+# Keep the example
+!config.example.toml

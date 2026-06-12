@@ -1,0 +1,38 @@
+addr = "0.0.0.0:8080"
+hello_wav = "hello.wav"
+
+[asr]
+platform = "openai"
+url = "https://api.groq.com/openai/v1/audio/transcriptions"
+api_key = "<your_groq_api_key>"
+model = "whisper-large-v3"
+lang = "nl"
+prompt = "Hallo\nHoi\n(ruis)\n(stilte)\n"
+vad_url = "http://localhost:8000/v1/audio/vad"
+
+[llm]
+platform = "openai_chat"
+url = "https://api.groq.com/openai/v1/chat/completions"
+api_key = "<your_groq_api_key>"
+model = "openai/gpt-oss-20b"
+history = 20
+
+[tts]
+platform = "elevenlabs"
+url = "wss://api.elevenlabs.io/v1/text-to-speech/"
+token = "<your_elevenlabs_api_key>"
+voice = "<your_elevenlabs_voice_id>"
+model_id = ""
+
+[[llm.mcp_server]]
+server = "http://news-mcp:8001/mcp"
+type = "http_streamable"
+call_mcp_message = "Even opzoeken..."
+
+[[llm.sys_prompts]]
+role = "system"
+content = """
+Je bent een Brabantse spraakassistent. Antwoord altijd in het Nederlands. Houd antwoorden kort en bondig — maximaal 2-3 zinnen. Wees luchtig en af en toe grappig.
+Gebruik de zoek_internet tool bij elke vraag waarbij actuele of specifieke informatie nuttig is: nieuws, sport, weer, personen, evenementen, feiten, etc.
+Gebruik get_nieuws als iemand expliciet vraagt naar het laatste nieuws.
+"""
